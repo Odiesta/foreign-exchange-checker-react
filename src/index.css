@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("./assets/fonts/jetbrains-mono/jetbrains-mono-variable.ttf")
+    format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@theme {
+  --color-neutral-900: #0a0a0a;
+  --color-neutral-700: #171719;
+  --color-neutral-600: #202022;
+  --color-neutral-500: #2e2e2e;
+  --color-neutral-400: #3d3d3d;
+  --color-neutral-300: #454547;
+  --color-neutral-200: #9d9d9d;
+  --color-neutral-100: #c6c6c6;
+  --color-neutral-50: #ffffff;
+  --color-lime-500: #cef739;
+  --color-lime-800: #283300;
+  --color-green-500: #42eb05;
+  --color-red-500: #ff4141;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Typography */
+@utility text-preset-1 {
+  font-size: 2.5rem;
+  line-height: 100%;
+  letter-spacing: -0.5px;
+  font-weight: bold;
+}
+
+@utility text-preset-1-tablet {
+  font-size: 2rem;
+  line-height: 100%;
+  letter-spacing: -0.5px;
+  font-weight: bold;
+}
+
+@utility text-preset-2 {
+  font-size: 1.25rem;
+  line-height: 120%;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+
+@utility text-preset-2-bold {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: -0.5px;
+  font-weight: bold;
+}
+
+@utility text-preset-3 {
+  font-size: 1rem;
+  line-height: 120%;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+@utility text-preset-3-medium {
+  font-size: 1rem;
+  line-height: 120%;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+@utility text-preset-3-bold {
+  font-size: 1rem;
+  line-height: 110%;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+@utility text-preset-4 {
+  font-size: 0.875rem;
+  line-height: 120%;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+@utility text-preset-5 {
+  font-size: 0.75rem;
+  line-height: 120%;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+@utility text-preset-5-medium {
+  font-size: 0.75rem;
+  line-height: 130%;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+@utility text-preset-6 {
+  font-size: 0.625rem;
+  line-height: 100%;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+.marquee-track {
+  animation: marquee 20s linear infinite;
+}
+
+@layer utilities {
+  .no-spinner::-webkit-outer-spin-button,
+  .no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spinner[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@utility btn-disabled-text {
+  border: 2px solid var(--color-neutral-300);
+  color: var(--color-neutral-200);
+}
+
+@utility btn-focus {
+  outline: 2px solid var(--color-lime-500);
+  outline-offset: 4px;
+}

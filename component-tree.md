@@ -1,0 +1,49 @@
+- AppHeader
+  - BrandLogo
+  - HeaderInfoText
+
+- LiveMarketSection
+  - LiveRatesList
+    - LiveRateItem
+  - MarketStatus
+    - MarketStatusText
+
+- CurrencyConverter
+  - ConverterTitle
+  - ConverterBody
+    - ConverterInputs
+      - SendCurrencyBox
+        - SendLabel
+        - AmountInput
+        - CurrencySelect
+      - SwapButton
+      - ReceiveCurrencyBox
+        - ReceiveLabel
+        - AmountInput
+        - CurrencySelect
+    - ConverterFooter
+      - ConversionRate
+      - ConversionInfo
+
+- MarketDetails
+  - MobileTabs
+    - TabButton
+    - TabDropdownIndicator
+  - MarketStats
+    - StatsList
+      - StatsItem
+    - TimeRangeSelector
+      - RangeButton
+  - PriceChart
+    - ChartHeader
+      - ChartTitle
+      - ChartDateInfo
+    - ChartCanvas
+      - ChartPlotArea
+        - ChartInfoIcon
+        - ChartGrid
+          - YAxisLabel
+        - ChartLine
+          - TrendVector
+      - ChartXAxis
+        - XAxisLabel
