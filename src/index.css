@@ -27,6 +27,12 @@ body {
   --color-green-500: #42eb05;
   --color-red-500: #ff4141;
 
+  --icon-delete: url("assets/images/icon-delete.svg");
+  --icon-delete-filled: url("assets/images/icon-delete-filled.svg");
+  --icon-exchange: url("assets/images/icon-exchange.svg");
+
+  --custom-arrow: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+
   @keyframes marquee {
     from {
       transform: translateX(0);
