@@ -11,12 +11,13 @@ import {
   AreaChart,
   CartesianGrid,
   Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import MobileTabs from "../shared/MobileTabs";
+import DesktopTabs from "../shared/DesktopTabs";
 
 const data = [
   { date: "Apr 14", value: 0.854 },
@@ -34,12 +35,47 @@ const data = [
   { date: "May 14", value: 0.859 },
 ];
 
+interface CustomTickProps {
+  x?: number;
+  y?: number;
+  payload?: { value: string };
+  index?: number;
+  visibleTicksCount?: number;
+}
+
+const CustomTick = ({
+  x,
+  y,
+  payload,
+  index,
+  visibleTicksCount,
+}: CustomTickProps) => {
+  // Geser label pertama ke kanan, label terakhir ke kiri
+  let dx = 0;
+  if (index === 0) dx = 20;
+  if (visibleTicksCount && index === visibleTicksCount - 1) dx = 0;
+
+  return (
+    <text
+      x={x}
+      y={y}
+      dx={dx}
+      dy={10}
+      fill="#a1a1aa"
+      fontSize={12}
+      textAnchor="middle"
+    >
+      {payload?.value}
+    </text>
+  );
+};
+
 export default function CurrencyConverter() {
   return (
     <div className="px-4 mt-8 py-4">
       <p className="uppercase text-preset-2 text-neutral-50">Check the rate</p>
       <div className="mt-4 bg-neutral-700 rounded-xl">
-        <div className="p-4">
+        <div className="p-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-2.5">
           <div className="bg-neutral-600 p-4 rounded-lg">
             <p className="uppercase text-neutral-100">Send</p>
             <div className="flex mt-5 items-center justify-between">
@@ -48,7 +84,14 @@ export default function CurrencyConverter() {
               <CurrencyButton flag="us" name="USD" />
             </div>
           </div>
-          <ExchangeButton iconName="vertical" />
+
+          <div className="flex md:hidden items-center justify-center">
+            <ExchangeButton iconName="vertical" />
+          </div>
+          <div className="hidden md:flex items-center justify-center">
+            <ExchangeButton iconName="horizontal" />
+          </div>
+
           <div className="bg-neutral-600 p-4 rounded-lg">
             <p className="uppercase text-neutral-100">Receive</p>
             <div className="flex mt-5 items-center justify-between">
@@ -57,12 +100,14 @@ export default function CurrencyConverter() {
             </div>
           </div>
         </div>
+
         <hr className=" border-t-neutral-500 border-t-2 w-full border-dashed mt-2.5" />
-        <div className="p-4 text-center">
-          <p className="text-preset-6 text-neutral-50 uppercase">
+
+        <div className="p-4 text-center md:flex md:items-center md:justify-between">
+          <p className="text-preset-6 md:text-preset-5 text-neutral-50 uppercase">
             1 USD = 0.8530 EUR
           </p>
-          <div className="flex gap-2 justify-center mt-4">
+          <div className="flex gap-2 justify-center mt-4 md:mt-0">
             <button className="text-neutral-900 flex items-center justify-center bg-lime-500 px-3 py-2 rounded-lg text-preset-5-medium">
               <img src={star} alt="Star" className="brightness-0 w-4 h-4" />{" "}
               <span className="ml-1">FAVORITED</span>
@@ -71,29 +116,32 @@ export default function CurrencyConverter() {
           </div>
         </div>
       </div>
+
       <div className="mt-10">
-        <button className="flex justify-between text-neutral-50 w-full p-3 bg-neutral-700 border-neutral-400 border rounded-lg">
-          <span className="uppercase">History</span>{" "}
-          <img src={arrowDown} alt="Arrow Down" />
-        </button>
+        <div className="md:hidden">
+          <MobileTabs />
+        </div>
+        <div className="hidden md:flex">
+          <DesktopTabs />
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 mt-4 gap-2.5">
-        <div className="py-3 px-5 grid gap-5 bg-neutral-700 rounded-xl">
+      <div className="grid grid-cols-2 md:grid-cols-[auto_auto_auto_auto] mt-4 gap-2.5 md:w-fit">
+        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
           <p className="uppercase text-preset-4 text-neutral-100">Open</p>
           <p className="text-preset-2 text-neutral-50">0.8516</p>
         </div>
-        <div className="py-3 px-5 grid gap-5 bg-neutral-700 rounded-xl">
+        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
           <p className="uppercase text-preset-4 text-neutral-100">Last</p>
           <p className="text-preset-2 text-neutral-50">0.8530</p>
         </div>
-        <div className="py-3 px-5 grid gap-5 bg-neutral-700 rounded-xl">
+        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
           <p className="uppercase text-preset-4 text-neutral-100">Change</p>
           <p className="text-preset-2 text-green-500">+0.0014</p>
         </div>
-        <div className="py-3 px-5 grid gap-5 bg-neutral-700 rounded-xl">
+        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
           <p className="uppercase text-preset-4 text-neutral-100">% Change</p>
-          <p className="text-preset-2 text-green-500">▲ +0.16</p>
+          <p className="text-preset-2 text-green-500">▲ +0.16%</p>
         </div>
       </div>
 
@@ -118,7 +166,7 @@ export default function CurrencyConverter() {
         </button>
       </div>
 
-      <div className="bg-neutral-700 my-4 px-3 py-4 rounded-xl">
+      <div className="bg-neutral-700 my-4 px-3 py-4 rounded-xl overflow-visible">
         <div className="flex justify-between items-center mb-4">
           <p className="text-neutral-50 text-preset-3-medium">USD/EUR</p>
           <p className="uppercase text-preset-5 text-neutral-100">
@@ -128,7 +176,7 @@ export default function CurrencyConverter() {
         <ResponsiveContainer width="100%" height={350}>
           <AreaChart
             data={data}
-            margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+            margin={{ top: 20, right: 0, left: 0, bottom: 0 }}
           >
             <defs>
               <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
@@ -150,11 +198,10 @@ export default function CurrencyConverter() {
                 data[Math.floor(data.length / 2)].date,
                 data[data.length - 1].date,
               ]}
-              tick={{ fill: "#a1a1aa", fontSize: 12 }}
+              tick={<CustomTick />}
               axisLine={{ stroke: "#52525b" }}
               tickLine={false}
               tickMargin={10}
-              padding={{ left: 0, right: 0 }}
             />
 
             <YAxis
