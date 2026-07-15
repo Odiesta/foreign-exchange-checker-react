@@ -1,17 +1,21 @@
 import React from "react";
+import arrowDown from "../../assets/images/icon-chevron-down.svg";
 
 export default function MobileTabs() {
   return (
-    <div className="mobile-tabs relative w-1/2" data-value="history">
+    <div className="mobile-tabs relative" data-value="history">
       <button
-        className="mobile-tabs__trigger w-full bg-neutral-700 text-neutral-50 p-3 pr-8 rounded-xl border border-neutral-400 text-preset-3 cursor-pointer flex justify-between items-center gap-2 [background-image:var(--custom-arrow)] bg-no-repeat bg-center bg-cover"
+        className="flex justify-between text-neutral-50 w-full p-3 bg-neutral-700 border-neutral-400 border rounded-lg"
         role="combobox"
         aria-haspopup="listbox"
         aria-expanded="false"
         aria-controls="mobile-tabs-listbox"
         aria-activedescendant="option-history"
       >
-        <span className="mobile-tabs__text text-preset-3">History</span>
+        <span className="mobile-tabs__text text-preset-3 uppercase">
+          History
+        </span>{" "}
+        <img src={arrowDown} alt="Arrow Down" />
       </button>
 
       <ul
