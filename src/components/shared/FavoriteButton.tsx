@@ -1,11 +1,11 @@
 import React from "react";
+import star from "../../assets/images/icon-star-filled.svg";
 
 export default function FavoriteButton() {
   return (
-    <button className="favorite-star-btn__btn text-preset-5-medium leading-none text-neutral-50 bg-neutral-600 border-2 border-neutral-500 py-2 px-3 rounded-lg uppercase flex items-center justify-center gap-1 cursor-pointer disabled:btn-disabled-text">
-      <span className="favorite-star-btn__btn-img"></span>
-
-      <span className="favorite-star-btn__btn-img favorite-star-btn__btn-img--pinned"></span>
+    <button className="text-neutral-900 flex items-center justify-center bg-lime-500 px-3 py-2 rounded-lg text-preset-5-medium">
+      <img src={star} alt="Star" className="brightness-0 w-4 h-4" />{" "}
+      <span className="ml-1">FAVORITED</span>
     </button>
   );
 }

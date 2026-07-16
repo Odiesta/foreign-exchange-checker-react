@@ -1,11 +1,6 @@
 import React from "react";
-import CurrencyButton from "../shared/CurrencyButton";
 import ExchangeButton from "../shared/ExchangeButton";
-import AmountInput from "../shared/AmountInput";
-import star from "../../assets/images/icon-star-filled.svg";
 import LogButton from "../shared/LogButton";
-import arrowDown from "../../assets/images/icon-chevron-down.svg";
-import CurrencyChart from "../shared/CurrencyChart";
 import {
   Area,
   AreaChart,
@@ -18,6 +13,10 @@ import {
 } from "recharts";
 import MobileTabs from "../shared/MobileTabs";
 import DesktopTabs from "../shared/DesktopTabs";
+import CurrencyCard from "./CurrencyCard";
+import FavoriteButton from "../shared/FavoriteButton";
+import CurrencyHistory from "./CurrencyHistory";
+import CurrencyTimeframe from "./CurrencyTimeframe";
 
 const data = [
   { date: "Apr 14", value: 0.854 },
@@ -72,18 +71,11 @@ const CustomTick = ({
 
 export default function CurrencyConverter() {
   return (
-    <div className="px-4 mt-8 py-4">
+    <div className="px-4 mt-8 py-4 xl:max-w-5xl xl:mx-auto">
       <p className="uppercase text-preset-2 text-neutral-50">Check the rate</p>
       <div className="mt-4 bg-neutral-700 rounded-xl">
         <div className="p-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-2.5">
-          <div className="bg-neutral-600 p-4 rounded-lg">
-            <p className="uppercase text-neutral-100">Send</p>
-            <div className="flex mt-5 items-center justify-between">
-              <AmountInput type="Send" />
-
-              <CurrencyButton flag="us" name="USD" />
-            </div>
-          </div>
+          <CurrencyCard actionText="Send" flag="us" currencyAbbreviate="USD" />
 
           <div className="flex md:hidden items-center justify-center">
             <ExchangeButton iconName="vertical" />
@@ -92,13 +84,11 @@ export default function CurrencyConverter() {
             <ExchangeButton iconName="horizontal" />
           </div>
 
-          <div className="bg-neutral-600 p-4 rounded-lg">
-            <p className="uppercase text-neutral-100">Receive</p>
-            <div className="flex mt-5 items-center justify-between">
-              <AmountInput type="Receive" />
-              <CurrencyButton flag="cn" name="CNY" />
-            </div>
-          </div>
+          <CurrencyCard
+            actionText="Receive"
+            flag="cn"
+            currencyAbbreviate="CNY"
+          />
         </div>
 
         <hr className=" border-t-neutral-500 border-t-2 w-full border-dashed mt-2.5" />
@@ -108,10 +98,7 @@ export default function CurrencyConverter() {
             1 USD = 0.8530 EUR
           </p>
           <div className="flex gap-2 justify-center mt-4 md:mt-0">
-            <button className="text-neutral-900 flex items-center justify-center bg-lime-500 px-3 py-2 rounded-lg text-preset-5-medium">
-              <img src={star} alt="Star" className="brightness-0 w-4 h-4" />{" "}
-              <span className="ml-1">FAVORITED</span>
-            </button>
+            <FavoriteButton />
             <LogButton />
           </div>
         </div>
@@ -126,44 +113,10 @@ export default function CurrencyConverter() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-[auto_auto_auto_auto] mt-4 gap-2.5 md:w-fit">
-        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
-          <p className="uppercase text-preset-4 text-neutral-100">Open</p>
-          <p className="text-preset-2 text-neutral-50">0.8516</p>
-        </div>
-        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
-          <p className="uppercase text-preset-4 text-neutral-100">Last</p>
-          <p className="text-preset-2 text-neutral-50">0.8530</p>
-        </div>
-        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
-          <p className="uppercase text-preset-4 text-neutral-100">Change</p>
-          <p className="text-preset-2 text-green-500">+0.0014</p>
-        </div>
-        <div className="py-3 pl-5 pr-10 grid gap-5 bg-neutral-700 rounded-xl">
-          <p className="uppercase text-preset-4 text-neutral-100">% Change</p>
-          <p className="text-preset-2 text-green-500">▲ +0.16%</p>
-        </div>
-      </div>
+      <div className="xl:flex xl:justify-between xl:items-center">
+        <CurrencyHistory />
 
-      <div className="mt-5 flex rounded-lg bg-neutral-700 w-fit">
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          1d
-        </button>
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          1w
-        </button>
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          1m
-        </button>
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          3m
-        </button>
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          1y
-        </button>
-        <button className="uppercase px-4 py-3 text-neutral-200 text-preset-5 ">
-          5y
-        </button>
+        <CurrencyTimeframe />
       </div>
 
       <div className="bg-neutral-700 my-4 px-3 py-4 rounded-xl overflow-visible">
